@@ -5,7 +5,6 @@
 
   "nav.home": "Strona główna",
   "nav.experience": "Doświadczenie",
-  "nav.dashboard": "Demo na żywo",
   "nav.skipToContent": "Przejdź do treści głównej",
   "nav.openMenu": "Otwórz menu",
   "nav.closeMenu": "Zamknij menu",
@@ -19,7 +18,6 @@
   "hero.tagline": "Dźwięki świata jako napisy, alerty i dotyk — w czasie rzeczywistym, na nadgarstku.",
   "hero.lede": "Dwujęzyczny asystent działający lokalnie na urządzeniu: napisuje mowę, sygnalizuje pilne dźwięki i podpowiada odpowiedzi — zbudowany w przekonaniu, że nic, co dotyczy osób głuchych, nie powinno powstawać bez nich.",
   "hero.cta.experience": "Zobacz doświadczenie",
-  "hero.cta.demo": "Demo na żywo",
   "hero.badge.sdg": "Zgodne z celem ONZ SDG 10",
   "hero.badge.wcag": "WCAG 2.2 AA",
   "hero.badge.privacy": "Domyślnie lokalnie na urządzeniu",
@@ -62,46 +60,6 @@
 
   "features.f0.title": "Dwujęzyczny ASR lokalnie",
   "features.f0.body": "Jeden model NVIDIA Parakeet TDT 0.6B obsługuje zarówno angielski, jak i polski lokalnie na urządzeniu, z automatycznym wykrywaniem języka. Nie ma przełączania silników ani osobnej ścieżki zapasowej — model dekoduje to, co faktycznie pada, bez przełącznika trybu w sesji.",
-
-  "hardware.eyebrow": "Sprzęt",
-  "hardware.title": "Dwa urządzenia, jedno doświadczenie.",
-  "hardware.lede": "Klips na ubraniu słucha; opaska tłumaczy. Obróć, przybliż, obejrzyj. Poniższe rendery to faktyczne wzorce wzornictwa — automatyczna rotacja, ręczne sterowanie, gotowe na AR na urządzeniach, które to wspierają.",
-
-  "hardware.device.label": "Klips słuchający",
-  "hardware.device.description": "Dyskretna obudowa z dwoma mikrofonami, niskoprądowym MCU i radiem BLE. Mikrofony dostarczają jeden strumień PCM 16 kHz mono — identyczny ze strumieniem z przeglądarki używanym w demo — dzięki czemu droga sygnału jest spójna od prototypu po produkcję.",
-  "hardware.device.alt": "Model 3D urządzenia słuchającego HearSense (klips)",
-  "hardware.device.hotspot1": "Macierz dwóch mikrofonów (beamforming)",
-  "hardware.device.hotspot2": "Łącze BLE do opaski i telefonu",
-  "hardware.device.hotspot3": "Niskoprądowe MCU — bez chmury",
-
-  "hardware.wristband.label": "Opaska na nadgarstek",
-  "hardware.wristband.description": "Silnik wibracyjny z pięcioma wzorcami przypisanymi do poziomów istotności, niewielki monochromatyczny OLED z napisami i odpowiedziami oraz pojedynczy boczny przycisk. Szyfrowane łącze BLE; nic nie opuszcza ciała, jeśli sam o to nie poprosisz.",
-  "hardware.wristband.alt": "Model 3D opaski na nadgarstek HearSense",
-  "hardware.wristband.hotspot1": "Silnik wibracyjny — 5 wzorców istotności",
-  "hardware.wristband.hotspot2": "Pasek OLED z napisami",
-  "hardware.wristband.hotspot3": "Dotknij, aby odrzucić / odpowiedzieć",
-  "hardware.modelLoading": "Wczytywanie modelu 3D…",
-  "hardware.modelPoster": "Naciśnij, aby zobaczyć w 3D",
-
-  "demo.eyebrow": "Demo na żywo",
-  "demo.title": "Zobacz HearSense w działaniu na prawdziwym strumieniu audio.",
-  "demo.lede": "Krótka pętla pokazuje HearSense w akcji: napis na żywo, etykieta prozodii, powiadomienie o dźwięku i trzy gotowe odpowiedzi pojawiające się po kolei — dokładnie to, co użytkownik widzi na opasce.",
-  "demo.mock.listening": "Słucham",
-  "demo.mock.speaker": "A",
-  "demo.mock.utterance": "Co o tym sądzisz?",
-  "demo.mock.prosodyTag": "pytanie",
-  "demo.mock.eventLabel": "Dzwonek do drzwi",
-  "demo.mock.eventSeverity": "powiadomienie",
-  "demo.mock.repliesLabel": "Inteligentne odpowiedzi",
-  "demo.mock.chip1": "Muszę pomyśleć",
-  "demo.mock.chip2": "Nie jestem pewien",
-  "demo.mock.chip3": "Dobre pytanie",
-  "demo.mock.latencyAsr": "ASR 240 ms",
-  "demo.mock.latencySound": "Dźwięk 31 ms",
-  "demo.judgesPanel.toggle": "Uruchom demo na żywo (dla jury i deweloperów)",
-  "demo.judgesPanel.lede": "Konsola demo łączy się z lokalnym backendem przez jeden websocket. Otwórz panel poniżej, aby porozmawiać z potokiem na żywo (wymagana zgoda na mikrofon) — albo uruchom doświadczenie kinowe, by zobaczyć kuratorowaną opowieść.",
-  "demo.judgesPanel.ctaDashboard": "Otwórz panel",
-  "demo.judgesPanel.ctaExperience": "Otwórz doświadczenie kinowe",
 
   "science.eyebrow": "Nauka i metodologia",
   "science.title": "Oparte na publikowanych modelach, mierzone od początku do końca.",
@@ -175,7 +133,5 @@
   "dashboard.note.title": "Uruchamiasz lokalnie?",
   "dashboard.note.body": "Panel oczekuje backendu HearSense pod ws://localhost:8000/ws. Bez niego ramka pokaże stan pusty/„słucham” — dokładnie tak, jak zachowuje się produkcyjny frontend, dopóki nie dotrze prawdziwa wiadomość.",
   "dashboard.iframeTitle": "Panel na żywo HearSense",
-  "dashboard.openInTab": "Otwórz panel w nowej karcie",
-
-  "model.fallback": "Twoja przeglądarka nie obsługuje modeli 3D. Pokazano nieruchomy render."
+  "dashboard.openInTab": "Otwórz panel w nowej karcie"
 }

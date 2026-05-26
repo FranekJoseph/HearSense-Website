@@ -1,14 +1,11 @@
 ---
-import { type Locale, pathFor } from '../../i18n/routes';
+import { type Locale } from '../../i18n/routes';
 import { makeT } from '../../i18n/utils';
-import { MODEL_DEVICE, MODEL_WRISTBAND } from '../../config';
 
 import SectionHeader from '../SectionHeader.astro';
-import ModelViewer from '../ModelViewer.astro';
 import Hero from './Hero.astro';
 import FeatureCard from './FeatureCard.astro';
 import Metric from './Metric.astro';
-import DemoMock from './DemoMock.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -91,100 +88,6 @@ const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'nam
       />
     ))}
   </div>
-</section>
-
-{/* ─── Hardware ────────────────────────────────────────────────────────── */}
-<section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-    <SectionHeader
-      eyebrow={t('hardware.eyebrow')}
-      title={t('hardware.title')}
-      lede={t('hardware.lede')}
-    />
-    <div class="mt-12 grid gap-8 lg:grid-cols-2 items-start">
-      <div class="reveal">
-        <h3 id="hw-device-label" class="text-xl font-semibold text-white mb-3">
-          {t('hardware.device.label')}
-        </h3>
-        <ModelViewer
-          src={MODEL_DEVICE}
-          alt={t('hardware.device.alt')}
-          ariaLabelledBy="hw-device-label"
-          hotspots={[
-            { position: '0 0.04 0.04', label: t('hardware.device.hotspot1') },
-            { position: '0.05 0 -0.02', label: t('hardware.device.hotspot2') },
-            { position: '-0.05 -0.02 0', label: t('hardware.device.hotspot3') },
-          ]}
-        />
-        <p class="mt-4 text-sm text-ink-300 leading-relaxed">
-          {t('hardware.device.description')}
-        </p>
-      </div>
-
-      <div class="reveal">
-        <h3 id="hw-band-label" class="text-xl font-semibold text-white mb-3">
-          {t('hardware.wristband.label')}
-        </h3>
-        <ModelViewer
-          src={MODEL_WRISTBAND}
-          alt={t('hardware.wristband.alt')}
-          ariaLabelledBy="hw-band-label"
-          hotspots={[
-            { position: '0 0.02 0.05', label: t('hardware.wristband.hotspot1') },
-            { position: '0.04 0.03 0', label: t('hardware.wristband.hotspot2') },
-            { position: '-0.04 0 -0.02', label: t('hardware.wristband.hotspot3') },
-          ]}
-        />
-        <p class="mt-4 text-sm text-ink-300 leading-relaxed">
-          {t('hardware.wristband.description')}
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* ─── Live demo ───────────────────────────────────────────────────────── */}
-<section id="demo" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-  <SectionHeader
-    eyebrow={t('demo.eyebrow')}
-    title={t('demo.title')}
-    lede={t('demo.lede')}
-  />
-
-  <div class="mt-12 reveal">
-    <DemoMock locale={locale} />
-  </div>
-
-  <details class="mt-8 group card reveal">
-    <summary class="cursor-pointer list-none flex items-center justify-between px-6 py-4 text-white font-medium select-none">
-      <span class="flex items-center gap-3">
-        <span class="inline-block h-2 w-2 rounded-full bg-accent animate-pulse-soft"></span>
-        {t('demo.judgesPanel.toggle')}
-      </span>
-      <svg aria-hidden="true" class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </summary>
-    <div class="border-t border-white/5 px-6 py-6">
-      <p class="text-sm text-ink-300 leading-relaxed max-w-2xl">
-        {t('demo.judgesPanel.lede')}
-      </p>
-      <div class="mt-5 flex flex-wrap gap-3">
-        <a
-          href={pathFor('dashboard', locale)}
-          class="inline-flex items-center gap-2 rounded-lg bg-accent text-ink-950 px-4 py-2 font-semibold hover:bg-accent-400 transition text-sm"
-        >
-          {t('demo.judgesPanel.ctaDashboard')}
-        </a>
-        <a
-          href={pathFor('experience', locale)}
-          class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] text-white px-4 py-2 font-semibold hover:border-accent/60 transition text-sm"
-        >
-          {t('demo.judgesPanel.ctaExperience')}
-        </a>
-      </div>
-    </div>
-  </details>
 </section>
 
 {/* ─── Science & methodology ──────────────────────────────────────────── */}

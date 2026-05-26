@@ -5,7 +5,6 @@
 
   "nav.home": "Home",
   "nav.experience": "Experience",
-  "nav.dashboard": "Live demo",
   "nav.skipToContent": "Skip to main content",
   "nav.openMenu": "Open menu",
   "nav.closeMenu": "Close menu",
@@ -19,7 +18,6 @@
   "hero.tagline": "Turning the world's sound into captions, alerts, and touch — in real time, on the wrist.",
   "hero.lede": "A bilingual, on-device assistant that captions speech, flags urgent sounds, and suggests replies — built around the principle that nothing about deaf people should be designed without deaf people.",
   "hero.cta.experience": "Watch the experience",
-  "hero.cta.demo": "See the live demo",
   "hero.badge.sdg": "Aligned with UN SDG 10",
   "hero.badge.wcag": "WCAG 2.2 AA",
   "hero.badge.privacy": "On-device by default",
@@ -62,46 +60,6 @@
 
   "features.f0.title": "Bilingual on-device ASR",
   "features.f0.body": "A single NVIDIA Parakeet TDT 0.6B model handles both English and Polish on-device, with automatic language detection. There is no engine swap and no separate fallback path — the model decodes whichever language is spoken without a session-level toggle gate.",
-
-  "hardware.eyebrow": "Hardware",
-  "hardware.title": "Two devices, one experience.",
-  "hardware.lede": "The clip-on listens; the wristband translates. Drag, rotate, and inspect both. The renders below are the actual industrial-design references — auto-rotating, controllable, and AR-ready on supported devices.",
-
-  "hardware.device.label": "Clip-on listener",
-  "hardware.device.description": "Discreet collar-clip housing the dual-mic array, low-power MCU, and BLE radio. The microphones feed a single 16 kHz mono PCM stream — identical to the browser-captured stream the demo uses — so the signal path is unified from prototype to production.",
-  "hardware.device.alt": "3D model of the HearSense clip-on listener device",
-  "hardware.device.hotspot1": "Dual-mic beamforming array",
-  "hardware.device.hotspot2": "BLE link to wristband & phone",
-  "hardware.device.hotspot3": "Low-power MCU — no cloud audio",
-
-  "hardware.wristband.label": "Wristband",
-  "hardware.wristband.description": "Vibrotactile motor with five severity-mapped patterns, a glanceable mono-OLED for live captions and reply chips, and a single side-press button to dismiss. Encrypted BLE link to the listener; nothing leaves the body unless you ask it to.",
-  "hardware.wristband.alt": "3D model of the HearSense wristband",
-  "hardware.wristband.hotspot1": "Vibrotactile motor — 5 severity patterns",
-  "hardware.wristband.hotspot2": "Mono-OLED caption strip",
-  "hardware.wristband.hotspot3": "Tap-to-dismiss / tap-to-speak",
-  "hardware.modelLoading": "Loading 3D model…",
-  "hardware.modelPoster": "Press to view in 3D",
-
-  "demo.eyebrow": "Live demo",
-  "demo.title": "Watch HearSense work on a real audio stream.",
-  "demo.lede": "A short looped mock-up of HearSense in action: live caption, prosody tag, sound-event toast, and three smart-reply chips firing in sequence — exactly what a wearer sees on the wristband.",
-  "demo.mock.listening": "Listening",
-  "demo.mock.speaker": "A",
-  "demo.mock.utterance": "What do you think?",
-  "demo.mock.prosodyTag": "question",
-  "demo.mock.eventLabel": "Doorbell",
-  "demo.mock.eventSeverity": "notify",
-  "demo.mock.repliesLabel": "Smart replies",
-  "demo.mock.chip1": "Let me think",
-  "demo.mock.chip2": "Not sure yet",
-  "demo.mock.chip3": "Good question",
-  "demo.mock.latencyAsr": "ASR 240 ms",
-  "demo.mock.latencySound": "Sound 31 ms",
-  "demo.judgesPanel.toggle": "Run the live demo (judges / devs)",
-  "demo.judgesPanel.lede": "The demo console runs against a local backend over a single websocket. Open the dashboard below to interact with the live pipeline (mic permission required) — or launch the cinematic experience for the curated story.",
-  "demo.judgesPanel.ctaDashboard": "Open the dashboard",
-  "demo.judgesPanel.ctaExperience": "Open the cinematic experience",
 
   "science.eyebrow": "Science & methodology",
   "science.title": "Built on published models, measured end-to-end.",
@@ -175,7 +133,5 @@
   "dashboard.note.title": "Running locally?",
   "dashboard.note.body": "The dashboard expects a HearSense backend on ws://localhost:8000/ws. Without it the iframe will show its empty/listening state — exactly how the production frontend behaves before any real message arrives.",
   "dashboard.iframeTitle": "HearSense live dashboard",
-  "dashboard.openInTab": "Open dashboard in a new tab",
-
-  "model.fallback": "Your browser does not support 3D model rendering. A still render is shown instead."
+  "dashboard.openInTab": "Open dashboard in a new tab"
 }
