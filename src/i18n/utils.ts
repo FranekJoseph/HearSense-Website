@@ -40,7 +40,3 @@ export function makeT(locale: Locale) {
     t(key, locale, vars);
 }
 
-/** The "other" locale, for the language switcher. */
-export function otherLocale(locale: Locale): Locale {
-  return locale === 'pl' ? 'en' : 'pl';
-}

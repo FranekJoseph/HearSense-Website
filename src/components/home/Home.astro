@@ -109,15 +109,32 @@ const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'nam
   </div>
 </section>
 
-{/* ─── Team & ethics ──────────────────────────────────────────────────── */}
+{/* ─── Hardware architecture ──────────────────────────────────────────── */}
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <SectionHeader
+    eyebrow={t('hardware.eyebrow')}
+    title={t('hardware.title')}
+    lede={t('hardware.lede')}
+  />
+  <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+    {([1, 2, 3, 4, 5, 6] as const).map((n) => (
+      <article class="card reveal p-6 flex flex-col h-full">
+        <h3 class="text-base font-semibold text-white leading-snug">{t(`hardware.card${n}.title`)}</h3>
+        <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`hardware.card${n}.body`)}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+{/* ─── Our design commitment ──────────────────────────────────────────── */}
 <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
   <SectionHeader
     eyebrow={t('team.eyebrow')}
     title={t('team.title')}
     lede={t('team.lede')}
   />
-  <div class="mt-12 grid gap-6 md:grid-cols-3 items-stretch">
-    {(['principle', 'partner', 'ethics'] as const).map((k) => (
+  <div class="mt-12 grid gap-6 md:grid-cols-2 items-stretch">
+    {(['translation', 'codesign', 'privacy', 'accessibility'] as const).map((k) => (
       <article class="card reveal p-7 flex flex-col h-full">
         <h3 class="text-lg font-semibold text-white leading-snug">{t(`team.${k}.title`)}</h3>
         <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`team.${k}.body`)}</p>
@@ -165,16 +182,6 @@ const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'nam
     {([1, 2, 3, 4] as const).map((n) => (
       <Metric value={t(`results.metric${n}.value`)} label={t(`results.metric${n}.label`)} />
     ))}
-  </div>
-  <div class="mt-10 grid gap-6 md:grid-cols-2 items-stretch">
-    <article class="card reveal p-7 flex flex-col h-full">
-      <h3 class="text-lg font-semibold text-white leading-snug">{t('results.protocol.title')}</h3>
-      <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t('results.protocol.body')}</p>
-    </article>
-    <article class="card reveal p-7 flex flex-col h-full">
-      <h3 class="text-lg font-semibold text-white leading-snug">{t('results.pending.title')}</h3>
-      <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t('results.pending.body')}</p>
-    </article>
   </div>
 </section>
 

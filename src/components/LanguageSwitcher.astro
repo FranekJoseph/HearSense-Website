@@ -1,6 +1,6 @@
 ---
-import { type Locale, type PageKey, pathFor, otherLocale as _ } from '../i18n/routes';
-import { otherLocale, makeT } from '../i18n/utils';
+import { type Locale, type PageKey, pathFor, LOCALES } from '../i18n/routes';
+import { makeT } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
@@ -8,22 +8,39 @@ interface Props {
 }
 
 const { locale, pageKey } = Astro.props;
-const target = otherLocale(locale);
-const targetPath = pathFor(pageKey, target);
 const t = makeT(locale);
+
+// Render a segmented two-state toggle. The CURRENT locale is rendered as a
+// non-link <span> with the accent fill; the OTHER locale is a real <a> to the
+// equivalent route in that locale. This makes the click target obvious and
+// makes the "active" state unambiguous at a glance.
+const labels: Record<Locale, string> = { pl: 'PL', en: 'EN' };
+const fullLabels: Record<Locale, string> = { pl: 'Polski', en: 'English' };
 ---
 
-<a
-  href={targetPath}
-  hreflang={target}
-  lang={target}
-  class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-ink-100 hover:border-accent/60 hover:text-white transition"
-  aria-label={`${t('lang.label')}: ${target === 'en' ? 'English' : 'Polski'}`}
+<div
+  role="group"
+  aria-label={t('lang.label')}
+  class="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5 text-xs font-semibold"
 >
-  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="9"></circle>
-    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
-  </svg>
-  <span class="font-semibold uppercase tracking-wide">{target}</span>
-  <span class="hidden sm:inline text-ink-300">{t('lang.switchTo')}</span>
-</a>
+  {LOCALES.map((code) => {
+    const isCurrent = code === locale;
+    const cls = isCurrent
+      ? 'bg-accent text-ink-950 shadow-glow'
+      : 'text-ink-200 hover:text-white';
+    const sharedCls = 'inline-flex items-center justify-center px-3 py-1 rounded-full transition uppercase tracking-wide';
+    return isCurrent ? (
+      <span aria-current="true" class:list={[sharedCls, cls]}>{labels[code]}</span>
+    ) : (
+      <a
+        href={pathFor(pageKey, code)}
+        hreflang={code}
+        lang={code}
+        aria-label={`${t('lang.label')}: ${fullLabels[code]}`}
+        class:list={[sharedCls, cls]}
+      >
+        {labels[code]}
+      </a>
+    );
+  })}
+</div>
