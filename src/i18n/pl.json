@@ -11,7 +11,7 @@
 
   "lang.label": "Język",
 
-  "hero.eyebrow": "Naszyjnik, lokalnie, dwujęzycznie",
+  "hero.eyebrow": "Neckband, lokalnie, dwujęzycznie",
   "hero.title": "HearSense",
   "hero.tagline": "Dźwięk, który widać.",
   "hero.lede": "Napisy na żywo, alerty z poziomami istotności i wibracje na nadgarstku. Cała inferencja działa lokalnie na urządzeniu.",
@@ -84,7 +84,7 @@
   "hardware.lede": "Cała inferencja działa lokalnie. Bez chmury.",
   "hardware.card1.title": "Jednostka obliczeniowa",
   "hardware.card1.body": "Raspberry Pi CM5 (8 GB), czterordzeniowy Cortex-A76. Aktywne chłodzenie dla ciągłej inferencji.",
-  "hardware.card2.title": "Naszyjnik",
+  "hardware.card2.title": "Neckband",
   "hardware.card2.body": "Matryca mikrofonów MEMS po I2S, mostek USB Audio Class na RP2040. Przechwyt 32 kHz, redukcja do 16 kHz programowo.",
   "hardware.card3.title": "Opaska haptyczna",
   "hardware.card3.body": "ESP32-S3 po BLE. Cztery silniki LRA przez DRV2605L. Pięć wzorców istotności, docelowo poniżej 150 ms.",
