@@ -6,12 +6,13 @@ export type Locale = 'pl' | 'en';
 export const LOCALES: Locale[] = ['pl', 'en'];
 export const DEFAULT_LOCALE: Locale = 'pl';
 
-export type PageKey = 'home' | 'experience' | 'dashboard';
+export type PageKey = 'home' | 'demo' | 'dashboard';
 
 // Per-page, per-locale slug. Empty string = root index of that locale.
+// "demo" uses the same slug in both locales — it reads as English in PL too.
 export const ROUTES: Record<PageKey, Record<Locale, string>> = {
   home: { pl: '', en: '' },
-  experience: { pl: 'doswiadczenie', en: 'experience' },
+  demo: { pl: 'demo', en: 'demo' },
   dashboard: { pl: 'panel', en: 'dashboard' },
 };
 

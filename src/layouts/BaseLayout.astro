@@ -16,7 +16,7 @@ const { locale, pageKey, title, description } = Astro.props;
 const t = makeT(locale);
 
 const siteName = t('site.name');
-const pageTitle = title ?? `${t('site.tagline')} — ${siteName}`;
+const pageTitle = title ?? `${t('site.tagline')} · ${siteName}`;
 const pageDescription = description ?? t('site.description');
 
 // hreflang — derived exclusively from routes.ts. Self-referential + reciprocal,

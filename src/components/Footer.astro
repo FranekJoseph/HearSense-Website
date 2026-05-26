@@ -1,5 +1,5 @@
 ---
-import { type Locale, type PageKey, pathFor } from '../i18n/routes';
+import { type Locale, type PageKey } from '../i18n/routes';
 import { makeT } from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -12,34 +12,18 @@ const { locale, pageKey } = Astro.props;
 const t = makeT(locale);
 ---
 
-<footer class="border-t border-white/5 bg-ink-950/60 mt-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 lg:grid-cols-3">
-    <div>
-      <div class="flex items-center gap-2 mb-3">
-        <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent"></span>
-        <span class="text-white font-semibold tracking-tight">{t('site.name')}</span>
-      </div>
-      <p class="text-sm text-ink-300 max-w-sm">{t('site.description')}</p>
-      <p class="mt-4 text-xs text-ink-400">{t('footer.copyright')}</p>
-      <p class="text-xs text-ink-400">{t('footer.competition')}</p>
-    </div>
-
-    <div>
-      <h3 class="text-white font-semibold mb-3">{t('contact.title')}</h3>
-      <ul class="space-y-2 text-sm">
-        <li>
-          <span class="text-ink-300">{t('contact.github.label')}: </span>
-          <a class="text-accent hover:underline" href={`https://${t('contact.github.value')}`} target="_blank" rel="noopener">{t('contact.github.value')}</a>
-        </li>
-      </ul>
-      <div class="mt-4">
-        <LanguageSwitcher locale={locale} pageKey={pageKey} />
+<footer class="mt-24 border-t border-white/5 bg-ink-950/60">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+    <div class="flex items-center gap-3">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_10px_rgba(45,212,191,0.65)]"></span>
+      <div>
+        <div class="text-white font-semibold tracking-tight">{t('site.name')}</div>
+        <div class="text-xs text-ink-400">{t('footer.tagline')}</div>
       </div>
     </div>
-
-    <div>
-      <h3 class="text-white font-semibold mb-3">{t('contact.a11y.title')}</h3>
-      <p class="text-sm text-ink-300">{t('contact.a11y.body')}</p>
+    <div class="flex items-center gap-6">
+      <p class="text-xs text-ink-400">{t('footer.copyright')}</p>
+      <LanguageSwitcher locale={locale} pageKey={pageKey} />
     </div>
   </div>
 </footer>

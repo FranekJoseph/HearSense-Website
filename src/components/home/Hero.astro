@@ -6,18 +6,34 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = makeT(locale);
 
-// 28 bars, pseudo-random heights derived from the index so the SSR markup is
-// deterministic (no hydration issues, no JS-driven layout shift).
-const bars = Array.from({ length: 28 }, (_, i) => {
+// Wave bars in the bottom strip, kept from previous design.
+const bars = Array.from({ length: 24 }, (_, i) => {
   const phase = (i * 37) % 100;
-  const height = 18 + ((phase * 7) % 70); // 18..88
+  const height = 18 + ((phase * 7) % 70);
   const delay = (i % 7) * 90;
-  const left = (i / 27) * 100;
+  const left = (i / 23) * 100;
   return { height, delay, left };
 });
+
+// Drifting sound-class chips. Each entry pairs a translation key with a
+// hand-picked position and animation delay so the swarm looks intentional
+// (and stays deterministic between SSR + client paint).
+const tickerKeys = [
+  { k: 'hero.ticker.doorbell',  x: '6vw',  y: '38%', d: '0s',     dur: '13s' },
+  { k: 'hero.ticker.siren',     x: '78vw', y: '22%', d: '2.1s',   dur: '15s' },
+  { k: 'hero.ticker.bark',      x: '14vw', y: '70%', d: '4.6s',   dur: '14s' },
+  { k: 'hero.ticker.alarm',     x: '68vw', y: '58%', d: '1.4s',   dur: '14s' },
+  { k: 'hero.ticker.knock',     x: '88vw', y: '80%', d: '7.0s',   dur: '13s' },
+  { k: 'hero.ticker.phone',     x: '3vw',  y: '12%', d: '8.2s',   dur: '16s' },
+  { k: 'hero.ticker.laughter',  x: '54vw', y: '85%', d: '3.3s',   dur: '14s' },
+  { k: 'hero.ticker.speech',    x: '74vw', y: '46%', d: '10.1s',  dur: '14s' },
+  { k: 'hero.ticker.babyCry',   x: '26vw', y: '18%', d: '6.0s',   dur: '15s' },
+  { k: 'hero.ticker.applause',  x: '42vw', y: '64%', d: '11.6s',  dur: '13s' },
+];
 ---
 
-<section class="relative overflow-hidden">
+<section class="relative overflow-hidden isolate">
+  {/* Wave strip — bottom decoration */}
   <div class="wave-bg" aria-hidden="true">
     {bars.map((b) => (
       <span
@@ -27,28 +43,46 @@ const bars = Array.from({ length: 28 }, (_, i) => {
     ))}
   </div>
 
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-24 sm:pt-28 sm:pb-32">
+  {/* Drifting sound-class chips, the personality piece. Hidden on small screens
+      where they'd overlap the hero text, and on reduced-motion (we don't paint
+      a static cluster). */}
+  <div class="absolute inset-0 z-0 hidden md:block motion-reduce:hidden pointer-events-none" aria-hidden="true">
+    {tickerKeys.map((tk) => (
+      <span
+        class="chip-drift"
+        style={`--dm-x:${tk.x}; --dm-y:${tk.y}; --dm-delay:${tk.d}; --dm-dur:${tk.dur};`}
+      >
+        {t(tk.k)}
+      </span>
+    ))}
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-28 sm:pt-32 sm:pb-36">
     <div class="reveal max-w-3xl">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+      <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-6">
+        <span class="inline-block h-2 w-2 rounded-full bg-accent animate-pulse-soft"></span>
         {t('hero.eyebrow')}
       </p>
-      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05] pb-2">
+      <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-[0.95] pb-3">
         <span class="text-grad">{t('hero.title')}</span>
       </h1>
-      <p class="mt-6 text-xl sm:text-2xl text-ink-100 leading-snug font-medium">
+      <p class="mt-8 text-2xl sm:text-3xl text-white leading-tight font-medium">
         {t('hero.tagline')}
       </p>
-      <p class="mt-5 text-base sm:text-lg text-ink-300 leading-relaxed max-w-2xl">
+      <p class="mt-4 text-base sm:text-lg text-ink-300 leading-relaxed max-w-xl">
         {t('hero.lede')}
       </p>
 
-      <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
+      <div class="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
         <a
-          href={pathFor('experience', locale)}
-          class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent text-ink-950 px-5 py-3 font-semibold hover:bg-accent-400 transition"
+          href={pathFor('demo', locale)}
+          class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent text-ink-950 px-6 py-3 font-bold hover:bg-accent-400 transition shadow-[0_8px_30px_-8px_rgba(45,212,191,0.6)]"
         >
-          {t('hero.cta.experience')}
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          {t('hero.cta')}
+          <svg aria-hidden="true" class="transition group-hover:translate-x-1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>

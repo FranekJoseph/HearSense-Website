@@ -96,12 +96,164 @@ html {
   transform-origin: bottom;
 }
 
-/* Card primitive used across sections. */
+/* Card primitive used across sections. Hover lift is transform+opacity-only
+   so it survives prefers-reduced-motion. */
 .card {
+  position: relative;
   background: linear-gradient(180deg, rgba(26, 36, 51, 0.65), rgba(16, 24, 34, 0.65));
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 1rem;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  transition: transform 220ms ease-out, border-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+.card:where(.card-hover):hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 212, 191, 0.35);
+  box-shadow: 0 8px 30px -12px rgba(45, 212, 191, 0.35);
+}
+
+/* Severity pills — used in feature card #2 and anywhere we map a sound-event
+   class to a tier. Color-coded for AA contrast. */
+.tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.3rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tier-critical { color: #FCA5A5; background: rgba(248, 113, 113, 0.10); }
+.tier-notify   { color: #FCD34D; background: rgba(252, 211, 77, 0.10); }
+.tier-ambient  { color: #99EFE1; background: rgba(45, 212, 191, 0.10); }
+.tier-dot {
+  width: 6px; height: 6px; border-radius: 9999px; background: currentColor;
+}
+
+/* Drifting sound-class chips that float across the hero background. Each chip
+   has a unique --dm-delay / --dm-x / --dm-y so the swarm looks organic. */
+.chip-drift {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 9999px;
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  color: #CCF7F0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(var(--dm-x, 50vw), var(--dm-y, 50vh));
+  animation: chip-drift var(--dm-dur, 14s) ease-in-out infinite;
+  animation-delay: var(--dm-delay, 0s);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+.chip-drift::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 9999px;
+  background: #2DD4BF;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.6);
+}
+@keyframes chip-drift {
+  0%   { opacity: 0; transform: translate(var(--dm-x), var(--dm-y)) translateY(8px); }
+  12%  { opacity: 0.95; transform: translate(var(--dm-x), var(--dm-y)) translateY(0); }
+  78%  { opacity: 0.95; transform: translate(var(--dm-x), var(--dm-y)) translateY(-12px); }
+  100% { opacity: 0; transform: translate(var(--dm-x), var(--dm-y)) translateY(-20px); }
+}
+
+/* Pipeline step + arrow — three icon-pills in a horizontal flow, with an
+   animated dash between them. transform/opacity only. */
+.pipe-arrow {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.10), rgba(45, 212, 191, 0.40), rgba(45, 212, 191, 0.10));
+  border-radius: 2px;
+  overflow: hidden;
+}
+.pipe-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, #2DD4BF 50%, transparent 100%);
+  width: 25%;
+  animation: pipe-flow 3s linear infinite;
+}
+@keyframes pipe-flow {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(500%); }
+}
+
+/* Spec-row used in the Stack section — a tight label/value table-like list. */
+.spec-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9rem) 1fr;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 200ms ease-out, border-color 200ms ease-out;
+}
+.spec-row:hover {
+  background: rgba(45, 212, 191, 0.05);
+  border-color: rgba(45, 212, 191, 0.25);
+}
+.spec-row .lbl {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #99EFE1;
+  align-self: center;
+}
+.spec-row .val {
+  color: #E4E7EC;
+  font-size: 0.92rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* The big-stat number — used in problem + numbers tiles. */
+.bignum {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  background: linear-gradient(180deg, #99EFE1 0%, #2DD4BF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.1em;
+}
+
+/* Architecture diagram — three nodes connected by lines. SVG handles the
+   lines; the nodes are normal divs so they take per-locale text. */
+.arch-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #E4E7EC;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.arch-node .dot {
+  width: 6px; height: 6px; border-radius: 9999px; background: #2DD4BF;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.7);
 }
 

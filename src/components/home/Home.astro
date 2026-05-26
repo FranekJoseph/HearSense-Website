@@ -4,71 +4,107 @@ import { makeT } from '../../i18n/utils';
 
 import SectionHeader from '../SectionHeader.astro';
 import Hero from './Hero.astro';
-import FeatureCard from './FeatureCard.astro';
-import Metric from './Metric.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = makeT(locale);
 
-const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'name' | 'laugh' | 'globe' }> = [
-  { key: 'f1', icon: 'captions' },
-  { key: 'f2', icon: 'alert' },
-  { key: 'f9', icon: 'reply' },
-  { key: 'f7', icon: 'name' },
-  { key: 'f8', icon: 'laugh' },
-  { key: 'f0', icon: 'globe' },
-];
+// Feature grid spec — keeps icon choice + i18n key paired in one place.
+const features = [
+  { k: 'f1', icon: 'captions',  tone: 'mint' as const },
+  { k: 'f2', icon: 'alert',     tone: 'mint' as const, withTiers: true },
+  { k: 'f9', icon: 'reply',     tone: 'mint' as const },
+  { k: 'f7', icon: 'name',      tone: 'mint' as const },
+  { k: 'f8', icon: 'laugh',     tone: 'mint' as const },
+  { k: 'f0', icon: 'globe',     tone: 'mint' as const },
+] as const;
+
+// Stack spec rows (Science section, redesigned as a compact spec list).
+const stackRows = ['asr', 'sound', 'vad', 'prosody', 'reply', 'runtime'] as const;
+
+// How-it-works steps with their icon glyph (inline SVG paths).
+const steps = [
+  { n: 1, key: 'step1', icon: 'mic'  },
+  { n: 2, key: 'step2', icon: 'brain' },
+  { n: 3, key: 'step3', icon: 'sparkle' },
+] as const;
 ---
 
 <Hero locale={locale} />
 
-{/* ─── Problem ──────────────────────────────────────────────────────────── */}
+{/* ─── Problem ─────────────────────────────────────────────────────────── */}
 <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
   <SectionHeader
     eyebrow={t('problem.eyebrow')}
     title={t('problem.title')}
-    lede={t('problem.body')}
   />
-  <div class="mt-10 grid gap-6 md:grid-cols-3 items-stretch">
-    <div class="card reveal p-8 md:col-span-1 flex flex-col h-full">
-      <div class="text-5xl sm:text-6xl font-extrabold text-accent tracking-tight leading-[1.05] pb-1">
-        {t('problem.stat.number')}
-      </div>
-      <p class="mt-3 text-sm text-ink-200 leading-relaxed">
+  <div class="mt-12 grid gap-6 lg:grid-cols-5 items-stretch">
+    <div class="card card-hover reveal p-8 lg:col-span-2 flex flex-col justify-between h-full">
+      <div class="bignum">{t('problem.stat.number')}</div>
+      <p class="mt-4 text-sm text-ink-200 leading-relaxed max-w-xs">
         {t('problem.stat.label')}
       </p>
     </div>
-    <div class="card reveal p-8 md:col-span-2 flex items-center h-full">
-      <p class="text-base sm:text-lg text-ink-100 leading-relaxed">
-        <span class="inline-block text-accent mr-2" aria-hidden="true">“</span>
-        {t('problem.principle')}
-      </p>
+    <div class="card card-hover reveal p-8 lg:col-span-3 flex items-center h-full">
+      <blockquote class="relative">
+        <svg aria-hidden="true" class="absolute -left-2 -top-4 text-accent/30" width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M9 7H5a1 1 0 0 0-1 1v3a4 4 0 0 0 4 4h0a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm10 0h-4a1 1 0 0 0-1 1v3a4 4 0 0 0 4 4h0a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/>
+        </svg>
+        <p class="relative text-2xl sm:text-3xl text-white font-medium leading-snug">
+          {t('problem.quote')}
+        </p>
+      </blockquote>
     </div>
   </div>
 </section>
 
-{/* ─── Solution / how it works ─────────────────────────────────────────── */}
+{/* ─── How it works ───────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
     <SectionHeader
-      eyebrow={t('solution.eyebrow')}
-      title={t('solution.title')}
-      lede={t('solution.lede')}
+      eyebrow={t('howitworks.eyebrow')}
+      title={t('howitworks.title')}
     />
-    <ol class="mt-12 grid gap-6 md:grid-cols-3 items-stretch">
-      {([1, 2, 3] as const).map((n) => (
-        <li class="card reveal p-7 flex flex-col gap-4 h-full">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-ink-950 font-bold flex-shrink-0">
-              {n}
-            </span>
-            <h3 class="text-xl font-semibold text-white leading-snug">{t(`solution.step${n}.title`)}</h3>
-          </div>
-          <p class="text-sm text-ink-300 leading-relaxed">{t(`solution.step${n}.body`)}</p>
-        </li>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center">
+      {steps.map((s, i) => (
+        <>
+          <article class="card card-hover reveal p-6 flex flex-col items-start gap-3 h-full">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-ink-950 font-extrabold text-lg shadow-glow">
+                {s.n}
+              </span>
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30">
+                {s.icon === 'mic' && (
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+                  </svg>
+                )}
+                {s.icon === 'brain' && (
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.5 2a2.5 2.5 0 0 1 2.5 2.5v15a2.5 2.5 0 0 1-4.96.44A2.5 2.5 0 0 1 4.5 17.5"/>
+                    <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.54-2.94"/>
+                  </svg>
+                )}
+                {s.icon === 'sparkle' && (
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6l4 4M5 19l4-4m6-6l4-4"/>
+                  </svg>
+                )}
+              </span>
+            </div>
+            <h3 class="text-xl font-semibold text-white leading-snug">{t(`howitworks.${s.key}.title`)}</h3>
+            <p class="text-sm text-ink-300 leading-relaxed">{t(`howitworks.${s.key}.body`)}</p>
+          </article>
+          {i < steps.length - 1 && (
+            <div class="hidden md:block w-full px-2">
+              <div class="pipe-arrow motion-reduce:after:hidden"></div>
+            </div>
+          )}
+        </>
       ))}
-    </ol>
+    </div>
   </div>
 </section>
 
@@ -77,33 +113,78 @@ const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'nam
   <SectionHeader
     eyebrow={t('features.eyebrow')}
     title={t('features.title')}
-    lede={t('features.lede')}
   />
-  <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
-    {features.map(({ key, icon }) => (
-      <FeatureCard
-        title={t(`features.${key}.title`)}
-        body={t(`features.${key}.body`)}
-        icon={icon}
-      />
+  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+    {features.map(({ k, icon, withTiers }) => (
+      <article class="card card-hover reveal p-6 flex flex-col gap-3 h-full">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30">
+          {icon === 'captions' && (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+              <path d="M7 12h3M14 12h3M7 15h6"></path>
+            </svg>
+          )}
+          {icon === 'alert' && (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 9v4M12 17h.01"></path>
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path>
+            </svg>
+          )}
+          {icon === 'reply' && (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"></path>
+            </svg>
+          )}
+          {icon === 'name' && (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          )}
+          {icon === 'laugh' && (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          )}
+          {icon === 'globe' && (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          )}
+        </div>
+        <h3 class="text-lg font-semibold text-white leading-snug">{t(`features.${k}.title`)}</h3>
+        <p class="text-sm text-ink-300 leading-relaxed">{t(`features.${k}.body`)}</p>
+        {withTiers && (
+          <div class="mt-1 flex flex-wrap gap-1.5">
+            <span class="tier tier-critical"><span class="tier-dot"></span>{t('features.f2.tier.critical')}</span>
+            <span class="tier tier-notify"><span class="tier-dot"></span>{t('features.f2.tier.notify')}</span>
+            <span class="tier tier-ambient"><span class="tier-dot"></span>{t('features.f2.tier.ambient')}</span>
+          </div>
+        )}
+      </article>
     ))}
   </div>
 </section>
 
-{/* ─── Science & methodology ──────────────────────────────────────────── */}
+{/* ─── The stack ───────────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
     <SectionHeader
-      eyebrow={t('science.eyebrow')}
-      title={t('science.title')}
-      lede={t('science.lede')}
+      eyebrow={t('stack.eyebrow')}
+      title={t('stack.title')}
+      lede={t('stack.lede')}
     />
-    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4 items-stretch">
-      {([1, 2, 3, 4] as const).map((n) => (
-        <article class="card reveal p-6 flex flex-col h-full">
-          <h3 class="text-base font-semibold text-white leading-snug">{t(`science.col${n}.title`)}</h3>
-          <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`science.col${n}.body`)}</p>
-        </article>
+    <div class="mt-10 max-w-3xl reveal space-y-2">
+      {stackRows.map((row) => (
+        <div class="spec-row">
+          <span class="lbl">{t(`stack.${row}.label`)}</span>
+          <span class="val">{t(`stack.${row}.value`)}</span>
+        </div>
       ))}
     </div>
   </div>
@@ -116,51 +197,99 @@ const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'nam
     title={t('hardware.title')}
     lede={t('hardware.lede')}
   />
-  <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+
+  {/* Three-node architecture diagram — purely decorative; the cards below
+      carry the actual i18n content. */}
+  <div class="mt-12 reveal flex justify-center" aria-hidden="true">
+    <div class="relative flex items-center gap-4 sm:gap-8 flex-wrap justify-center">
+      <span class="arch-node"><span class="dot"></span>{t('hardware.card2.title')}</span>
+      <svg width="36" height="14" viewBox="0 0 36 14" class="text-accent/60 hidden sm:block">
+        <path d="M0 7 L28 7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" fill="none"/>
+        <path d="M28 1 L34 7 L28 13" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="arch-node"><span class="dot"></span>{t('hardware.card1.title')}</span>
+      <svg width="36" height="14" viewBox="0 0 36 14" class="text-accent/60 hidden sm:block">
+        <path d="M0 7 L28 7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" fill="none"/>
+        <path d="M28 1 L34 7 L28 13" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="arch-node"><span class="dot"></span>{t('hardware.card3.title')}</span>
+    </div>
+  </div>
+
+  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
     {([1, 2, 3, 4, 5, 6] as const).map((n) => (
-      <article class="card reveal p-6 flex flex-col h-full">
+      <article class="card card-hover reveal p-6 flex flex-col h-full">
         <h3 class="text-base font-semibold text-white leading-snug">{t(`hardware.card${n}.title`)}</h3>
-        <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`hardware.card${n}.body`)}</p>
+        <p class="mt-2 text-sm text-ink-300 leading-relaxed">{t(`hardware.card${n}.body`)}</p>
       </article>
     ))}
   </div>
 </section>
 
-{/* ─── Our design commitment ──────────────────────────────────────────── */}
+{/* ─── Numbers ─────────────────────────────────────────────────────────── */}
+<section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <SectionHeader
+      eyebrow={t('results.eyebrow')}
+      title={t('results.title')}
+      lede={t('results.lede')}
+    />
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+      {([1, 2, 3, 4] as const).map((n) => (
+        <div class="card card-hover reveal p-7 flex flex-col gap-1 h-full">
+          <div class="text-4xl sm:text-5xl font-extrabold text-grad tracking-tight leading-[1.05] pb-0.5">
+            {t(`results.metric${n}.value`)}
+          </div>
+          <div class="text-sm text-ink-300 mt-1">{t(`results.metric${n}.label`)}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* ─── Commitment ─────────────────────────────────────────────────────── */}
 <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
   <SectionHeader
     eyebrow={t('team.eyebrow')}
     title={t('team.title')}
     lede={t('team.lede')}
   />
-  <div class="mt-12 grid gap-6 md:grid-cols-2 items-stretch">
-    {(['translation', 'codesign', 'privacy', 'accessibility'] as const).map((k) => (
-      <article class="card reveal p-7 flex flex-col h-full">
-        <h3 class="text-lg font-semibold text-white leading-snug">{t(`team.${k}.title`)}</h3>
-        <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`team.${k}.body`)}</p>
+  <div class="mt-12 grid gap-5 md:grid-cols-2 items-stretch">
+    {(['translation', 'codesign', 'privacy', 'accessibility'] as const).map((k, i) => (
+      <article class="card card-hover reveal p-7 flex flex-col h-full">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent/15 text-accent text-xs font-bold ring-1 ring-accent/30">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="text-lg font-semibold text-white leading-snug">{t(`team.${k}.title`)}</h3>
+        </div>
+        <p class="text-sm text-ink-300 leading-relaxed">{t(`team.${k}.body`)}</p>
       </article>
     ))}
   </div>
 </section>
 
-{/* ─── Impact / SDG 10 ────────────────────────────────────────────────── */}
+{/* ─── Impact ─────────────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
     <SectionHeader
       eyebrow={t('impact.eyebrow')}
       title={t('impact.title')}
-      lede={t('impact.lede')}
     />
-    <div class="mt-12 grid gap-6 md:grid-cols-2 items-stretch">
-      <article class="card reveal p-8 flex flex-col gap-4 h-full">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{t('impact.sdg.kicker')}</p>
-        <h3 class="text-2xl font-semibold text-white leading-snug">{t('impact.sdg.title')}</h3>
-        <p class="text-sm text-ink-300 leading-relaxed">{t('impact.sdg.body')}</p>
+    <div class="mt-12 grid gap-5 lg:grid-cols-5 items-stretch">
+      <article class="card card-hover reveal p-8 lg:col-span-3 flex flex-col gap-3 h-full">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-accent text-ink-950 px-3 py-1 text-xs font-extrabold uppercase tracking-wide">
+            {t('impact.sdg.kicker')}
+          </span>
+          <h3 class="text-xl sm:text-2xl font-semibold text-white leading-snug">{t('impact.sdg.title')}</h3>
+        </div>
+        <p class="text-base text-ink-200 leading-relaxed">{t('impact.sdg.body')}</p>
       </article>
-      <ul class="card reveal p-8 space-y-3 h-full">
+      <ul class="reveal lg:col-span-2 grid gap-2.5 content-start">
         {(['bullet1', 'bullet2', 'bullet3', 'bullet4'] as const).map((b) => (
-          <li class="flex items-start gap-3 text-sm text-ink-100">
-            <svg aria-hidden="true" class="mt-0.5 text-accent flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <li class="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-ink-100">
+            <svg aria-hidden="true" class="text-accent flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <span>{t(`impact.${b}`)}</span>
@@ -168,38 +297,5 @@ const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'nam
         ))}
       </ul>
     </div>
-  </div>
-</section>
-
-{/* ─── Results / user testing ─────────────────────────────────────────── */}
-<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-  <SectionHeader
-    eyebrow={t('results.eyebrow')}
-    title={t('results.title')}
-    lede={t('results.lede')}
-  />
-  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-    {([1, 2, 3, 4] as const).map((n) => (
-      <Metric value={t(`results.metric${n}.value`)} label={t(`results.metric${n}.label`)} />
-    ))}
-  </div>
-</section>
-
-{/* ─── Contact / footer intro ─────────────────────────────────────────── */}
-<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-  <SectionHeader
-    eyebrow={t('contact.eyebrow')}
-    title={t('contact.title')}
-    lede={t('contact.lede')}
-  />
-  <div class="mt-10 reveal flex flex-col sm:flex-row gap-4 text-sm">
-    <a
-      href={`https://${t('contact.github.value')}`}
-      target="_blank"
-      rel="noopener"
-      class="inline-flex items-center gap-2 rounded-lg bg-accent text-ink-950 px-5 py-3 font-semibold hover:bg-accent-400 transition"
-    >
-      {t('contact.github.value')}
-    </a>
   </div>
 </section>
