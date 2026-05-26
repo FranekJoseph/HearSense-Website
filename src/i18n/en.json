@@ -4,10 +4,7 @@
   "site.description": "A wearable that turns the sounds around you into captions, alerts, and haptics. Designed for the deaf and hard-of-hearing community.",
 
   "nav.home": "Home",
-  "nav.demo": "Demo",
   "nav.skipToContent": "Skip to main content",
-  "nav.openMenu": "Open menu",
-  "nav.closeMenu": "Close menu",
 
   "lang.label": "Language",
 
@@ -15,7 +12,6 @@
   "hero.title": "HearSense",
   "hero.tagline": "Sound, made visible.",
   "hero.lede": "Live captions, severity-tiered alerts, and wrist haptics. All inference runs locally on the device.",
-  "hero.cta": "Watch the demo",
   "hero.badge.sdg": "UN SDG 10",
   "hero.badge.wcag": "WCAG 2.2 AA",
   "hero.badge.privacy": "On-device by default",
@@ -130,22 +126,5 @@
   "results.metric4.label": "reply retrieval",
 
   "footer.tagline": "Sound, made visible.",
-  "footer.copyright": "© 2026 HearSense.",
-
-  "demo.title": "Demo · HearSense",
-  "demo.eyebrow": "Demo",
-  "demo.heading": "The HearSense demo.",
-  "demo.lede": "A short cinematic walk-through of HearSense in action. Full-screen and immersive.",
-  "demo.skip": "Skip intro",
-  "demo.iframeTitle": "HearSense demo",
-  "demo.loadFallback": "Loading the demo…",
-  "demo.backHome": "← Back to the homepage",
-
-  "dashboard.title": "Live console · HearSense",
-  "dashboard.heading": "Live console.",
-  "dashboard.lede": "An embedded view of the live HearSense console. Captions, sound events, and reply chips in real time.",
-  "dashboard.note.title": "Running locally?",
-  "dashboard.note.body": "The console expects a HearSense backend on ws://localhost:8000/ws. Without it, the iframe shows its empty listening state.",
-  "dashboard.iframeTitle": "HearSense live console",
-  "dashboard.openInTab": "Open the console in a new tab"
+  "footer.copyright": "© 2026 HearSense."
 }

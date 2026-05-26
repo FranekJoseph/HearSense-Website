@@ -10,11 +10,6 @@ interface Props {
 
 const { locale, pageKey } = Astro.props;
 const t = makeT(locale);
-
-const links: Array<{ key: PageKey; label: string }> = [
-  { key: 'home', label: t('nav.home') },
-  { key: 'demo', label: t('nav.demo') },
-];
 ---
 
 <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-ink-950/70 bg-ink-950/90 border-b border-white/5">
@@ -25,84 +20,7 @@ const links: Array<{ key: PageKey; label: string }> = [
         <span class="text-lg">{t('site.name')}</span>
       </a>
 
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
-        {links.map(({ key, label }) => {
-          const href = pathFor(key, locale);
-          const isCurrent = key === pageKey;
-          return (
-            <a
-              href={href}
-              aria-current={isCurrent ? 'page' : undefined}
-              class:list={[
-                'px-3 py-1.5 text-sm rounded-md transition',
-                isCurrent
-                  ? 'text-white bg-white/[0.06]'
-                  : 'text-ink-200 hover:text-white hover:bg-white/[0.04]',
-              ]}
-            >
-              {label}
-            </a>
-          );
-        })}
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <LanguageSwitcher locale={locale} pageKey={pageKey} />
-        <button
-          type="button"
-          class="md:hidden inline-flex items-center justify-center rounded-md p-2 text-ink-200 hover:text-white hover:bg-white/[0.04]"
-          aria-label={t('nav.openMenu')}
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          data-mobile-nav-toggle
-        >
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
+      <LanguageSwitcher locale={locale} pageKey={pageKey} />
     </div>
-
-    <nav
-      id="mobile-nav"
-      aria-label="Mobile primary"
-      class="md:hidden hidden pb-3 pt-1"
-      data-mobile-nav
-    >
-      <ul class="flex flex-col gap-1">
-        {links.map(({ key, label }) => {
-          const href = pathFor(key, locale);
-          const isCurrent = key === pageKey;
-          return (
-            <li>
-              <a
-                href={href}
-                aria-current={isCurrent ? 'page' : undefined}
-                class:list={[
-                  'block rounded-md px-3 py-2 text-sm transition',
-                  isCurrent
-                    ? 'text-white bg-white/[0.06]'
-                    : 'text-ink-200 hover:text-white hover:bg-white/[0.04]',
-                ]}
-              >
-                {label}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
   </div>
 </header>
-
-<script>
-  const btn = document.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
-  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
-  btn?.addEventListener('click', () => {
-    const expanded = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!expanded));
-    panel?.classList.toggle('hidden');
-  });
-</script>

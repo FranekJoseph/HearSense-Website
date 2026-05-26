@@ -6,14 +6,14 @@ export type Locale = 'pl' | 'en';
 export const LOCALES: Locale[] = ['pl', 'en'];
 export const DEFAULT_LOCALE: Locale = 'pl';
 
-export type PageKey = 'home' | 'demo' | 'dashboard';
+export type PageKey = 'home';
 
 // Per-page, per-locale slug. Empty string = root index of that locale.
-// "demo" uses the same slug in both locales — it reads as English in PL too.
+// Single-page site: only `home` exists. The PageKey + ROUTES indirection
+// is kept so the language switcher / hreflang machinery still has one
+// authoritative source if more pages are ever re-added.
 export const ROUTES: Record<PageKey, Record<Locale, string>> = {
   home: { pl: '', en: '' },
-  demo: { pl: 'demo', en: 'demo' },
-  dashboard: { pl: 'panel', en: 'dashboard' },
 };
 
 /** Absolute path for a (pageKey, locale) pair. Always trailing-slashed. */

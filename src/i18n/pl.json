@@ -4,10 +4,7 @@
   "site.description": "Urządzenie noszone, które zamienia otaczające dźwięki w napisy, alerty i wibracje. Projektowane dla społeczności osób głuchych i słabosłyszących.",
 
   "nav.home": "Strona główna",
-  "nav.demo": "Demo",
   "nav.skipToContent": "Przejdź do treści głównej",
-  "nav.openMenu": "Otwórz menu",
-  "nav.closeMenu": "Zamknij menu",
 
   "lang.label": "Język",
 
@@ -15,7 +12,6 @@
   "hero.title": "HearSense",
   "hero.tagline": "Dźwięk, który widać.",
   "hero.lede": "Napisy na żywo, alerty z poziomami istotności i wibracje na nadgarstku. Cała inferencja działa lokalnie na urządzeniu.",
-  "hero.cta": "Zobacz demo",
   "hero.badge.sdg": "ONZ SDG 10",
   "hero.badge.wcag": "WCAG 2.2 AA",
   "hero.badge.privacy": "Lokalnie, bez chmury",
@@ -130,22 +126,5 @@
   "results.metric4.label": "wyszukiwanie odpowiedzi",
 
   "footer.tagline": "Dźwięk, który widać.",
-  "footer.copyright": "© 2026 HearSense.",
-
-  "demo.title": "Demo · HearSense",
-  "demo.eyebrow": "Demo",
-  "demo.heading": "Demo HearSense.",
-  "demo.lede": "Krótki kinowy spacer po działaniu HearSense. Pełny ekran, pełne zanurzenie.",
-  "demo.skip": "Pomiń intro",
-  "demo.iframeTitle": "Demo HearSense",
-  "demo.loadFallback": "Wczytuję demo…",
-  "demo.backHome": "← Powrót na stronę główną",
-
-  "dashboard.title": "Panel · HearSense",
-  "dashboard.heading": "Panel na żywo.",
-  "dashboard.lede": "Wbudowany widok konsoli HearSense na żywo. Napisy, zdarzenia dźwiękowe i odpowiedzi w czasie rzeczywistym.",
-  "dashboard.note.title": "Uruchamiasz lokalnie?",
-  "dashboard.note.body": "Panel oczekuje backendu HearSense pod ws://localhost:8000/ws. Bez niego ramka pokaże stan pusty „słucham”.",
-  "dashboard.iframeTitle": "Panel HearSense na żywo",
-  "dashboard.openInTab": "Otwórz panel w nowej karcie"
+  "footer.copyright": "© 2026 HearSense."
 }
