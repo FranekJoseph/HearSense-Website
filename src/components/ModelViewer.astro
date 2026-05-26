@@ -1,0 +1,80 @@
+---
+interface Hotspot {
+  /** Position attribute, e.g. "0 0.05 0.04" (model-viewer coordinate space). */
+  position: string;
+  /** Optional normal attribute, e.g. "0 1 0". */
+  normal?: string;
+  /** Visible label. */
+  label: string;
+}
+
+interface Props {
+  src: string;
+  alt: string;
+  poster?: string;
+  hotspots?: Hotspot[];
+  /** Optional caption rendered under the model. */
+  caption?: string;
+  /** Aria-described element id for the model — labels the figure. */
+  ariaLabelledBy?: string;
+}
+
+const { src, alt, poster, hotspots = [], caption, ariaLabelledBy } = Astro.props;
+---
+
+<figure
+  class="card relative overflow-hidden p-3 sm:p-4"
+  aria-labelledby={ariaLabelledBy}
+>
+  <model-viewer
+    src={src}
+    alt={alt}
+    poster={poster}
+    auto-rotate
+    auto-rotate-delay="2000"
+    rotation-per-second="20deg"
+    camera-controls
+    touch-action="pan-y"
+    loading="lazy"
+    reveal="interaction"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    shadow-intensity="0.6"
+    exposure="1"
+    interaction-prompt="auto"
+  >
+    {hotspots.map((h, i) => (
+      <button
+        slot={`hotspot-${i + 1}`}
+        class="rounded-full bg-accent text-ink-950 text-xs font-semibold px-2.5 py-1 shadow-glow border border-accent-300"
+        data-position={h.position}
+        data-normal={h.normal ?? '0 1 0'}
+        data-visibility-attribute="visible"
+        type="button"
+      >
+        {h.label}
+      </button>
+    ))}
+    <div slot="progress-bar" class="absolute inset-x-0 top-0 h-0.5 bg-accent/40">
+      <div class="h-full w-1/3 bg-accent animate-pulse-soft"></div>
+    </div>
+  </model-viewer>
+  {caption && (
+    <figcaption class="mt-3 text-sm text-ink-300">{caption}</figcaption>
+  )}
+</figure>
+
+<script>
+  // model-viewer reads hotspot position/normal from attributes on the slotted
+  // element, but Astro can't emit the exact attribute names (`slot`, `position`,
+  // `normal`) on a vanilla element while keeping them as raw attrs in some cases.
+  // We forward `data-position` / `data-normal` onto the element at runtime.
+  customElements.whenDefined('model-viewer').then(() => {
+    document.querySelectorAll<HTMLElement>('[data-position]').forEach((el) => {
+      const pos = el.dataset.position;
+      const norm = el.dataset.normal;
+      if (pos) el.setAttribute('position', pos);
+      if (norm) el.setAttribute('normal', norm);
+    });
+  });
+</script>

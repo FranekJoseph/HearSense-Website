@@ -1,0 +1,71 @@
+---
+import { type Locale, pathFor } from '../../i18n/routes';
+import { makeT } from '../../i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = makeT(locale);
+
+// 28 bars, pseudo-random heights derived from the index so the SSR markup is
+// deterministic (no hydration issues, no JS-driven layout shift).
+const bars = Array.from({ length: 28 }, (_, i) => {
+  const phase = (i * 37) % 100;
+  const height = 18 + ((phase * 7) % 70); // 18..88
+  const delay = (i % 7) * 90;
+  const left = (i / 27) * 100;
+  return { height, delay, left };
+});
+---
+
+<section class="relative overflow-hidden">
+  <div class="wave-bg" aria-hidden="true">
+    {bars.map((b) => (
+      <span
+        class="bar animate-wave motion-reduce:animate-none"
+        style={`left:${b.left}%; height:${b.height}%; animation-delay:${b.delay}ms;`}
+      ></span>
+    ))}
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-24 sm:pt-28 sm:pb-32">
+    <div class="reveal max-w-3xl">
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-5">
+        {t('hero.eyebrow')}
+      </p>
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white">
+        <span class="text-grad">{t('hero.title')}</span>
+      </h1>
+      <p class="mt-6 text-xl sm:text-2xl text-ink-100 leading-snug font-medium">
+        {t('hero.tagline')}
+      </p>
+      <p class="mt-5 text-base sm:text-lg text-ink-300 leading-relaxed max-w-2xl">
+        {t('hero.lede')}
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a
+          href={pathFor('experience', locale)}
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent text-ink-950 px-5 py-3 font-semibold hover:bg-accent-400 transition"
+        >
+          {t('hero.cta.experience')}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a
+          href="#demo"
+          class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] text-white px-5 py-3 font-semibold hover:border-accent/60 hover:bg-white/[0.08] transition"
+        >
+          {t('hero.cta.demo')}
+        </a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-2 text-xs text-ink-200">
+        <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">{t('hero.badge.sdg')}</li>
+        <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">{t('hero.badge.wcag')}</li>
+        <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">{t('hero.badge.privacy')}</li>
+      </ul>
+    </div>
+  </div>
+</section>

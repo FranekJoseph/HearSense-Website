@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ExperiencePage from '../../../components/pages/ExperiencePage.astro';
+import { makeT } from '../../../i18n/utils';
+const t = makeT('en');
+---
+
+<BaseLayout locale="en" pageKey="experience" title={t('experience.title')}>
+  <ExperiencePage locale="en" />
+</BaseLayout>

@@ -1,0 +1,110 @@
+---
+import { type Locale, type PageKey, pathFor } from '../i18n/routes';
+import { makeT } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const t = makeT(locale);
+
+const links: Array<{ key: PageKey; label: string }> = [
+  { key: 'home', label: t('nav.home') },
+  { key: 'experience', label: t('nav.experience') },
+  { key: 'dashboard', label: t('nav.dashboard') },
+  { key: 'docs', label: t('nav.docs') },
+];
+---
+
+<header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-ink-950/70 bg-ink-950/90 border-b border-white/5">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <a href={pathFor('home', locale)} class="flex items-center gap-2 font-semibold tracking-tight text-white">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_12px_rgba(45,212,191,0.8)] animate-pulse-soft"></span>
+        <span class="text-lg">{t('site.name')}</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        {links.map(({ key, label }) => {
+          const href = pathFor(key, locale);
+          const isCurrent = key === pageKey;
+          return (
+            <a
+              href={href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'px-3 py-1.5 text-sm rounded-md transition',
+                isCurrent
+                  ? 'text-white bg-white/[0.06]'
+                  : 'text-ink-200 hover:text-white hover:bg-white/[0.04]',
+              ]}
+            >
+              {label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <LanguageSwitcher locale={locale} pageKey={pageKey} />
+        <button
+          type="button"
+          class="md:hidden inline-flex items-center justify-center rounded-md p-2 text-ink-200 hover:text-white hover:bg-white/[0.04]"
+          aria-label={t('nav.openMenu')}
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          data-mobile-nav-toggle
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav
+      id="mobile-nav"
+      aria-label="Mobile primary"
+      class="md:hidden hidden pb-3 pt-1"
+      data-mobile-nav
+    >
+      <ul class="flex flex-col gap-1">
+        {links.map(({ key, label }) => {
+          const href = pathFor(key, locale);
+          const isCurrent = key === pageKey;
+          return (
+            <li>
+              <a
+                href={href}
+                aria-current={isCurrent ? 'page' : undefined}
+                class:list={[
+                  'block rounded-md px-3 py-2 text-sm transition',
+                  isCurrent
+                    ? 'text-white bg-white/[0.06]'
+                    : 'text-ink-200 hover:text-white hover:bg-white/[0.04]',
+                ]}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-mobile-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  btn?.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    panel?.classList.toggle('hidden');
+  });
+</script>

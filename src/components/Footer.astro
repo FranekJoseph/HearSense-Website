@@ -1,0 +1,49 @@
+---
+import { type Locale, type PageKey, pathFor } from '../i18n/routes';
+import { makeT } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const t = makeT(locale);
+---
+
+<footer class="border-t border-white/5 bg-ink-950/60 mt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 lg:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-accent"></span>
+        <span class="text-white font-semibold tracking-tight">{t('site.name')}</span>
+      </div>
+      <p class="text-sm text-ink-300 max-w-sm">{t('site.description')}</p>
+      <p class="mt-4 text-xs text-ink-400">{t('footer.copyright')}</p>
+      <p class="text-xs text-ink-400">{t('footer.competition')}</p>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-3">{t('contact.title')}</h3>
+      <ul class="space-y-2 text-sm">
+        <li>
+          <span class="text-ink-300">{t('contact.email.label')}: </span>
+          <a class="text-accent hover:underline" href={`mailto:${t('contact.email.value')}`}>{t('contact.email.value')}</a>
+        </li>
+        <li>
+          <span class="text-ink-300">{t('contact.github.label')}: </span>
+          <a class="text-accent hover:underline" href={`https://${t('contact.github.value')}`} target="_blank" rel="noopener">{t('contact.github.value')}</a>
+        </li>
+      </ul>
+      <div class="mt-4">
+        <LanguageSwitcher locale={locale} pageKey={pageKey} />
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-3">{t('contact.a11y.title')}</h3>
+      <p class="text-sm text-ink-300">{t('contact.a11y.body')}</p>
+    </div>
+  </div>
+</footer>

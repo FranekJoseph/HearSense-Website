@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocsPage from '../../../components/pages/DocsPage.astro';
+import { makeT } from '../../../i18n/utils';
+const t = makeT('pl');
+---
+
+<BaseLayout locale="pl" pageKey="docs" title={t('docs.title')}>
+  <DocsPage locale="pl" />
+</BaseLayout>

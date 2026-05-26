@@ -1,0 +1,22 @@
+---
+// Root entry point — Cloudflare Pages will hit this when a visitor lands on
+// the bare site. Astro emits a static HTML file that redirects to /pl/
+// (default locale), with a noscript fallback for crawlers.
+const target = '/pl/';
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>HearSense</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href={target}>{target}</a>…</p>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

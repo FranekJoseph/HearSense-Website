@@ -1,0 +1,327 @@
+---
+import { type Locale, pathFor } from '../../i18n/routes';
+import { makeT } from '../../i18n/utils';
+import { DASHBOARD_URL, DEMO_VIDEO_URL, MODEL_DEVICE, MODEL_WRISTBAND } from '../../config';
+
+import SectionHeader from '../SectionHeader.astro';
+import ModelViewer from '../ModelViewer.astro';
+import Hero from './Hero.astro';
+import FeatureCard from './FeatureCard.astro';
+import Metric from './Metric.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = makeT(locale);
+
+const features: Array<{ key: string; icon: 'captions' | 'alert' | 'reply' | 'name' | 'laugh' | 'globe' }> = [
+  { key: 'f1', icon: 'captions' },
+  { key: 'f2', icon: 'alert' },
+  { key: 'f9', icon: 'reply' },
+  { key: 'f7', icon: 'name' },
+  { key: 'f8', icon: 'laugh' },
+  { key: 'f0', icon: 'globe' },
+];
+---
+
+<Hero locale={locale} />
+
+{/* ─── Problem ──────────────────────────────────────────────────────────── */}
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <SectionHeader
+    eyebrow={t('problem.eyebrow')}
+    title={t('problem.title')}
+    lede={t('problem.body')}
+  />
+  <div class="mt-10 grid gap-6 md:grid-cols-3 items-stretch">
+    <div class="card reveal p-8 md:col-span-1">
+      <div class="text-5xl sm:text-6xl font-extrabold text-accent tracking-tight">
+        {t('problem.stat.number')}
+      </div>
+      <p class="mt-3 text-sm text-ink-200 leading-relaxed">
+        {t('problem.stat.label')}
+      </p>
+    </div>
+    <div class="card reveal p-8 md:col-span-2 flex items-center">
+      <p class="text-base sm:text-lg text-ink-100 leading-relaxed">
+        <span class="inline-block text-accent mr-2" aria-hidden="true">“</span>
+        {t('problem.principle')}
+      </p>
+    </div>
+  </div>
+</section>
+
+{/* ─── Solution / how it works ─────────────────────────────────────────── */}
+<section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <SectionHeader
+      eyebrow={t('solution.eyebrow')}
+      title={t('solution.title')}
+      lede={t('solution.lede')}
+    />
+    <ol class="mt-12 grid gap-6 md:grid-cols-3">
+      {([1, 2, 3] as const).map((n) => (
+        <li class="card reveal p-7 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-ink-950 font-bold">
+              {n}
+            </span>
+            <h3 class="text-xl font-semibold text-white">{t(`solution.step${n}.title`)}</h3>
+          </div>
+          <p class="text-sm text-ink-300 leading-relaxed">{t(`solution.step${n}.body`)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+{/* ─── Features ────────────────────────────────────────────────────────── */}
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <SectionHeader
+    eyebrow={t('features.eyebrow')}
+    title={t('features.title')}
+    lede={t('features.lede')}
+  />
+  <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {features.map(({ key, icon }) => (
+      <FeatureCard
+        title={t(`features.${key}.title`)}
+        body={t(`features.${key}.body`)}
+        icon={icon}
+      />
+    ))}
+  </div>
+</section>
+
+{/* ─── Hardware ────────────────────────────────────────────────────────── */}
+<section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <SectionHeader
+      eyebrow={t('hardware.eyebrow')}
+      title={t('hardware.title')}
+      lede={t('hardware.lede')}
+    />
+    <div class="mt-12 grid gap-8 lg:grid-cols-2 items-start">
+      <div class="reveal">
+        <h3 id="hw-device-label" class="text-xl font-semibold text-white mb-3">
+          {t('hardware.device.label')}
+        </h3>
+        <ModelViewer
+          src={MODEL_DEVICE}
+          alt={t('hardware.device.alt')}
+          ariaLabelledBy="hw-device-label"
+          hotspots={[
+            { position: '0 0.04 0.04', label: t('hardware.device.hotspot1') },
+            { position: '0.05 0 -0.02', label: t('hardware.device.hotspot2') },
+            { position: '-0.05 -0.02 0', label: t('hardware.device.hotspot3') },
+          ]}
+        />
+        <p class="mt-4 text-sm text-ink-300 leading-relaxed">
+          {t('hardware.device.description')}
+        </p>
+      </div>
+
+      <div class="reveal">
+        <h3 id="hw-band-label" class="text-xl font-semibold text-white mb-3">
+          {t('hardware.wristband.label')}
+        </h3>
+        <ModelViewer
+          src={MODEL_WRISTBAND}
+          alt={t('hardware.wristband.alt')}
+          ariaLabelledBy="hw-band-label"
+          hotspots={[
+            { position: '0 0.02 0.05', label: t('hardware.wristband.hotspot1') },
+            { position: '0.04 0.03 0', label: t('hardware.wristband.hotspot2') },
+            { position: '-0.04 0 -0.02', label: t('hardware.wristband.hotspot3') },
+          ]}
+        />
+        <p class="mt-4 text-sm text-ink-300 leading-relaxed">
+          {t('hardware.wristband.description')}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ─── Live demo ───────────────────────────────────────────────────────── */}
+<section id="demo" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <SectionHeader
+    eyebrow={t('demo.eyebrow')}
+    title={t('demo.title')}
+    lede={t('demo.lede')}
+  />
+
+  <div class="mt-12 reveal">
+    <div class="card overflow-hidden">
+      <div class="relative aspect-video bg-ink-900">
+        <video
+          class="absolute inset-0 h-full w-full"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+        >
+          <source src={DEMO_VIDEO_URL} type="video/mp4" />
+          {t('demo.videoFallback')}
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <details class="mt-8 group card reveal">
+    <summary class="cursor-pointer list-none flex items-center justify-between px-6 py-4 text-white font-medium select-none">
+      <span class="flex items-center gap-3">
+        <span class="inline-block h-2 w-2 rounded-full bg-accent animate-pulse-soft"></span>
+        {t('demo.judgesPanel.toggle')}
+      </span>
+      <svg aria-hidden="true" class="transition group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </summary>
+    <div class="border-t border-white/5 px-6 py-6">
+      <p class="text-sm text-ink-300 leading-relaxed max-w-2xl">
+        {t('demo.judgesPanel.lede')}
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a
+          href={pathFor('dashboard', locale)}
+          class="inline-flex items-center gap-2 rounded-lg bg-accent text-ink-950 px-4 py-2 font-semibold hover:bg-accent-400 transition text-sm"
+        >
+          {t('demo.judgesPanel.ctaDashboard')}
+        </a>
+        <a
+          href={pathFor('experience', locale)}
+          class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] text-white px-4 py-2 font-semibold hover:border-accent/60 transition text-sm"
+        >
+          {t('demo.judgesPanel.ctaExperience')}
+        </a>
+      </div>
+    </div>
+  </details>
+</section>
+
+{/* ─── Science & methodology ──────────────────────────────────────────── */}
+<section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <SectionHeader
+      eyebrow={t('science.eyebrow')}
+      title={t('science.title')}
+      lede={t('science.lede')}
+    />
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {([1, 2, 3, 4] as const).map((n) => (
+        <article class="card reveal p-6">
+          <h3 class="text-base font-semibold text-white">{t(`science.col${n}.title`)}</h3>
+          <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`science.col${n}.body`)}</p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-8 reveal">
+      <a
+        href={pathFor('docs', locale)}
+        class="inline-flex items-center gap-2 text-accent font-semibold hover:underline"
+      >
+        {t('science.cta')}
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+{/* ─── Team & ethics ──────────────────────────────────────────────────── */}
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <SectionHeader
+    eyebrow={t('team.eyebrow')}
+    title={t('team.title')}
+    lede={t('team.lede')}
+  />
+  <div class="mt-12 grid gap-6 md:grid-cols-3">
+    {(['principle', 'partner', 'ethics'] as const).map((k) => (
+      <article class="card reveal p-7">
+        <h3 class="text-lg font-semibold text-white">{t(`team.${k}.title`)}</h3>
+        <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t(`team.${k}.body`)}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+{/* ─── Impact / SDG 10 ────────────────────────────────────────────────── */}
+<section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <SectionHeader
+      eyebrow={t('impact.eyebrow')}
+      title={t('impact.title')}
+      lede={t('impact.lede')}
+    />
+    <div class="mt-12 grid gap-6 md:grid-cols-2 items-stretch">
+      <article class="card reveal p-8 flex flex-col gap-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{t('impact.sdg.kicker')}</p>
+        <h3 class="text-2xl font-semibold text-white">{t('impact.sdg.title')}</h3>
+        <p class="text-sm text-ink-300 leading-relaxed">{t('impact.sdg.body')}</p>
+      </article>
+      <ul class="card reveal p-8 space-y-3">
+        {(['bullet1', 'bullet2', 'bullet3', 'bullet4'] as const).map((b) => (
+          <li class="flex items-start gap-3 text-sm text-ink-100">
+            <svg aria-hidden="true" class="mt-0.5 text-accent flex-shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{t(`impact.${b}`)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{/* ─── Results / user testing ─────────────────────────────────────────── */}
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <SectionHeader
+    eyebrow={t('results.eyebrow')}
+    title={t('results.title')}
+    lede={t('results.lede')}
+  />
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {([1, 2, 3, 4] as const).map((n) => (
+      <Metric value={t(`results.metric${n}.value`)} label={t(`results.metric${n}.label`)} />
+    ))}
+  </div>
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    <article class="card reveal p-7">
+      <h3 class="text-lg font-semibold text-white">{t('results.protocol.title')}</h3>
+      <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t('results.protocol.body')}</p>
+    </article>
+    <article class="card reveal p-7">
+      <h3 class="text-lg font-semibold text-white">{t('results.pending.title')}</h3>
+      <p class="mt-3 text-sm text-ink-300 leading-relaxed">{t('results.pending.body')}</p>
+    </article>
+  </div>
+</section>
+
+{/* ─── Contact / footer intro ─────────────────────────────────────────── */}
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+  <SectionHeader
+    eyebrow={t('contact.eyebrow')}
+    title={t('contact.title')}
+    lede={t('contact.lede')}
+  />
+  <div class="mt-10 reveal flex flex-col sm:flex-row gap-4 text-sm">
+    <a
+      href={`mailto:${t('contact.email.value')}`}
+      class="inline-flex items-center gap-2 rounded-lg bg-accent text-ink-950 px-5 py-3 font-semibold hover:bg-accent-400 transition"
+    >
+      {t('contact.email.value')}
+    </a>
+    <a
+      href={`https://${t('contact.github.value')}`}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] text-white px-5 py-3 font-semibold hover:border-accent/60 transition"
+    >
+      {t('contact.github.value')}
+    </a>
+  </div>
+</section>

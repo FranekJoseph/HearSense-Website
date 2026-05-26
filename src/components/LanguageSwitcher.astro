@@ -1,0 +1,29 @@
+---
+import { type Locale, type PageKey, pathFor, otherLocale as _ } from '../i18n/routes';
+import { otherLocale, makeT } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+}
+
+const { locale, pageKey } = Astro.props;
+const target = otherLocale(locale);
+const targetPath = pathFor(pageKey, target);
+const t = makeT(locale);
+---
+
+<a
+  href={targetPath}
+  hreflang={target}
+  lang={target}
+  class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-ink-100 hover:border-accent/60 hover:text-white transition"
+  aria-label={`${t('lang.label')}: ${target === 'en' ? 'English' : 'Polski'}`}
+>
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+  </svg>
+  <span class="font-semibold uppercase tracking-wide">{target}</span>
+  <span class="hidden sm:inline text-ink-300">{t('lang.switchTo')}</span>
+</a>

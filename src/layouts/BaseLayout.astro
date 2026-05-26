@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { type Locale, type PageKey, alternatesFor, pathFor, DEFAULT_LOCALE } from '../i18n/routes';
+import { makeT } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  pageKey: PageKey;
+  title?: string;
+  description?: string;
+}
+
+const { locale, pageKey, title, description } = Astro.props;
+const t = makeT(locale);
+
+const siteName = t('site.name');
+const pageTitle = title ?? `${t('site.tagline')} — ${siteName}`;
+const pageDescription = description ?? t('site.description');
+
+// hreflang — derived exclusively from routes.ts. Self-referential + reciprocal,
+// x-default → default locale (pl). This is the ONLY place hreflang is emitted.
+const alternates = alternatesFor(pageKey);
+const defaultLocalePath = pathFor(pageKey, DEFAULT_LOCALE);
+
+// Canonical URL builder — site origin from astro config, path from current request.
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
+const absoluteFor = (path: string) =>
+  new URL(path, Astro.site ?? Astro.url.origin).toString();
+---
+
+<!doctype html>
+<html lang={locale} class="dark scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05080C" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* hreflang — reciprocal + self-referential, derived from routes.ts. */}
+    {alternates.map(({ locale: alt, path }) => (
+      <link rel="alternate" hreflang={alt} href={absoluteFor(path)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absoluteFor(defaultLocalePath)} />
+
+    {/* Open Graph */}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === 'pl' ? 'pl_PL' : 'en_US'} />
+    {alternates
+      .filter((a) => a.locale !== locale)
+      .map(({ locale: alt }) => (
+        <meta property="og:locale:alternate" content={alt === 'pl' ? 'pl_PL' : 'en_US'} />
+      ))}
+    <meta property="og:site_name" content={siteName} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    {/* model-viewer web component — lazy. The component itself defers GLB load
+        until it scrolls into view (we also set loading="lazy" on each instance). */}
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%232DD4BF'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%232DD4BF' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E" />
+  </head>
+  <body class="min-h-screen bg-ink-950 text-ink-100 antialiased">
+    <a href="#main" class="skip-link">{t('nav.skipToContent')}</a>
+    <Nav locale={locale} pageKey={pageKey} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer locale={locale} pageKey={pageKey} />
+
+    <script>
+      // Section-reveal observer. transform/opacity only; honours reduced motion
+      // via the CSS rule that flattens transitions when prefers-reduced-motion.
+      const els = document.querySelectorAll<HTMLElement>('.reveal');
+      if ('IntersectionObserver' in window && els.length > 0) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.05 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>
