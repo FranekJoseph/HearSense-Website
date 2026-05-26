@@ -66,9 +66,10 @@ const absoluteFor = (path: string) =>
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
 
-    {/* model-viewer web component — lazy. The component itself defers GLB load
-        until it scrolls into view (we also set loading="lazy" on each instance). */}
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+    {/* @google/model-viewer v4 — bundles MeshoptDecoder (needed for the
+        device.glb mesh, which is exported with EXT_meshopt_compression) and
+        DRACO; v3.x was unreliable for meshopt under the Google Apis mirror. */}
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%232DD4BF'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%232DD4BF' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E" />
   </head>

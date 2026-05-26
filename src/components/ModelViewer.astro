@@ -23,7 +23,7 @@ const { src, alt, poster, hotspots = [], caption, ariaLabelledBy } = Astro.props
 ---
 
 <figure
-  class="card relative overflow-hidden p-3 sm:p-4"
+  class="model-figure card relative overflow-hidden p-3 sm:p-4"
   aria-labelledby={ariaLabelledBy}
 >
   <model-viewer
@@ -31,17 +31,18 @@ const { src, alt, poster, hotspots = [], caption, ariaLabelledBy } = Astro.props
     alt={alt}
     poster={poster}
     auto-rotate
-    auto-rotate-delay="2000"
-    rotation-per-second="20deg"
+    auto-rotate-delay="1500"
+    rotation-per-second="22deg"
     camera-controls
     touch-action="pan-y"
     loading="lazy"
-    reveal="interaction"
     ar
     ar-modes="webxr scene-viewer quick-look"
-    shadow-intensity="0.6"
+    shadow-intensity="0.65"
+    shadow-softness="0.85"
     exposure="1"
     interaction-prompt="auto"
+    environment-image="neutral"
   >
     {hotspots.map((h, i) => (
       <button
@@ -63,18 +64,3 @@ const { src, alt, poster, hotspots = [], caption, ariaLabelledBy } = Astro.props
     <figcaption class="mt-3 text-sm text-ink-300">{caption}</figcaption>
   )}
 </figure>
-
-<script>
-  // model-viewer reads hotspot position/normal from attributes on the slotted
-  // element, but Astro can't emit the exact attribute names (`slot`, `position`,
-  // `normal`) on a vanilla element while keeping them as raw attrs in some cases.
-  // We forward `data-position` / `data-normal` onto the element at runtime.
-  customElements.whenDefined('model-viewer').then(() => {
-    document.querySelectorAll<HTMLElement>('[data-position]').forEach((el) => {
-      const pos = el.dataset.position;
-      const norm = el.dataset.normal;
-      if (pos) el.setAttribute('position', pos);
-      if (norm) el.setAttribute('normal', norm);
-    });
-  });
-</script>

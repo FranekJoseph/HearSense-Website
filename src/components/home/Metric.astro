@@ -6,7 +6,7 @@ interface Props {
 const { value, label } = Astro.props;
 ---
 
-<div class="card reveal p-6 flex flex-col gap-1">
-  <div class="text-3xl sm:text-4xl font-semibold text-accent tracking-tight">{value}</div>
+<div class="card reveal p-6 flex flex-col gap-1 h-full">
+  <div class="text-3xl sm:text-4xl font-semibold text-accent tracking-tight leading-[1.15] pb-0.5">{value}</div>
   <div class="text-sm text-ink-300">{label}</div>
 </div>

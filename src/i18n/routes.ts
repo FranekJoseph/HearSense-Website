@@ -6,14 +6,13 @@ export type Locale = 'pl' | 'en';
 export const LOCALES: Locale[] = ['pl', 'en'];
 export const DEFAULT_LOCALE: Locale = 'pl';
 
-export type PageKey = 'home' | 'experience' | 'dashboard' | 'docs';
+export type PageKey = 'home' | 'experience' | 'dashboard';
 
 // Per-page, per-locale slug. Empty string = root index of that locale.
 export const ROUTES: Record<PageKey, Record<Locale, string>> = {
   home: { pl: '', en: '' },
   experience: { pl: 'doswiadczenie', en: 'experience' },
   dashboard: { pl: 'panel', en: 'dashboard' },
-  docs: { pl: 'dokumentacja', en: 'docs' },
 };
 
 /** Absolute path for a (pageKey, locale) pair. Always trailing-slashed. */

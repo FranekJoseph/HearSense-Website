@@ -106,13 +106,19 @@ html {
   -webkit-backdrop-filter: blur(6px);
 }
 
-/* model-viewer host sizing — the web component needs explicit dimensions. */
+/* model-viewer host sizing — the web component needs explicit dimensions or
+   it collapses to zero height (a common "invisible model" symptom). Fixed
+   height per breakpoint, not aspect-ratio, so the card frame matches the
+   model rather than dwarfing it. */
 model-viewer {
+  display: block;
   width: 100%;
-  height: 24rem;
-  background: transparent;
+  height: 20rem;
+  background:
+    radial-gradient(120% 80% at 50% 100%, rgba(45, 212, 191, 0.10), transparent 70%),
+    #0A0F16;
   --poster-color: transparent;
+  border-radius: 0.75rem;
 }
-@media (min-width: 1024px) {
-  model-viewer { height: 28rem; }
-}
+@media (min-width: 640px)  { model-viewer { height: 22rem; } }
+@media (min-width: 1024px) { model-viewer { height: 24rem; } }
