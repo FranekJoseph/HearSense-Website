@@ -20,7 +20,15 @@ const features = [
 ] as const;
 
 // Stack spec rows (Science section, redesigned as a compact spec list).
-const stackRows = ['asr', 'sound', 'vad', 'prosody', 'reply', 'runtime'] as const;
+// Each row carries an icon glyph key the markup uses to pick an SVG.
+const stackRows = [
+  { k: 'asr',     icon: 'speech'   },
+  { k: 'sound',   icon: 'speaker'  },
+  { k: 'vad',     icon: 'waveform' },
+  { k: 'prosody', icon: 'curve'    },
+  { k: 'reply',   icon: 'chat'     },
+  { k: 'runtime', icon: 'chip'     },
+] as const;
 
 // How-it-works steps with their icon glyph (inline SVG paths).
 const steps = [
@@ -33,7 +41,7 @@ const steps = [
 <Hero locale={locale} />
 
 {/* ─── Problem ─────────────────────────────────────────────────────────── */}
-<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
   <SectionHeader
     eyebrow={t('problem.eyebrow')}
     title={t('problem.title')}
@@ -60,13 +68,13 @@ const steps = [
 
 {/* ─── How it works ───────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
     <SectionHeader
       eyebrow={t('howitworks.eyebrow')}
       title={t('howitworks.title')}
     />
 
-    <div class="mt-14 grid gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center">
+    <div class="mt-14 reveal-stagger grid gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch">
       {steps.map((s, i) => (
         <>
           <article class="card card-hover reveal p-6 flex flex-col items-start gap-3 h-full">
@@ -96,6 +104,51 @@ const steps = [
             </div>
             <h3 class="text-xl font-semibold text-white leading-snug">{t(`howitworks.${s.key}.title`)}</h3>
             <p class="text-sm text-ink-300 leading-relaxed">{t(`howitworks.${s.key}.body`)}</p>
+
+            {/* per-step illustration, slotted into the bottom of each card */}
+            {s.icon === 'mic' && (
+              <div class="step-vis listen-vis w-full" aria-hidden="true">
+                <div class="rings">
+                  <span class="ring"></span>
+                  <span class="ring"></span>
+                  <span class="ring"></span>
+                  <span class="core"></span>
+                </div>
+                <div class="wave">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+            )}
+            {s.icon === 'brain' && (
+              <div class="step-vis understand-vis w-full" aria-hidden="true">
+                <div class="graph">
+                  <span class="line"></span>
+                  <span class="node n1"></span>
+                  <span class="node n2"></span>
+                  <span class="node n3"></span>
+                  <span class="dot"></span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-ink-400">
+                  <span class="inline-block h-1 w-1 rounded-full bg-accent/60"></span>
+                  <span>ASR · F2 · F9</span>
+                  <span class="inline-block h-1 w-1 rounded-full bg-accent/60"></span>
+                </div>
+              </div>
+            )}
+            {s.icon === 'sparkle' && (
+              <div class="step-vis surface-vis w-full" aria-hidden="true">
+                <div class="row">
+                  <div class="caption"><span></span><span></span><span></span></div>
+                </div>
+                <div class="row">
+                  <div class="alert"></div>
+                  <div class="haptic">
+                    <span class="ripple"></span>
+                    <span class="core"></span>
+                  </div>
+                </div>
+              </div>
+            )}
           </article>
           {i < steps.length - 1 && (
             <div class="hidden md:block w-full px-2">
@@ -109,14 +162,14 @@ const steps = [
 </section>
 
 {/* ─── Features ────────────────────────────────────────────────────────── */}
-<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
   <SectionHeader
     eyebrow={t('features.eyebrow')}
     title={t('features.title')}
   />
-  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+  <div class="mt-12 reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
     {features.map(({ k, icon, withTiers }) => (
-      <article class="card card-hover reveal p-6 flex flex-col gap-3 h-full">
+      <article class="card card-hover feature-card reveal p-6 flex flex-col gap-3 h-full">
         <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30">
           {icon === 'captions' && (
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -173,17 +226,56 @@ const steps = [
 
 {/* ─── The stack ───────────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
     <SectionHeader
       eyebrow={t('stack.eyebrow')}
       title={t('stack.title')}
       lede={t('stack.lede')}
     />
-    <div class="mt-10 max-w-3xl reveal space-y-2">
-      {stackRows.map((row) => (
-        <div class="spec-row">
-          <span class="lbl">{t(`stack.${row}.label`)}</span>
-          <span class="val">{t(`stack.${row}.value`)}</span>
+    <div class="mt-10 max-w-3xl reveal-stagger space-y-2">
+      {stackRows.map(({ k, icon }) => (
+        <div class="spec-row reveal">
+          <span class="icon" aria-hidden="true">
+            {icon === 'speech' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                <path d="M8 11h.01M12 11h.01M16 11h.01"/>
+              </svg>
+            )}
+            {icon === 'speaker' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            )}
+            {icon === 'waveform' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h2M7 5v14M12 8v8M17 3v18M22 12h-2"/>
+              </svg>
+            )}
+            {icon === 'curve' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18 C 7 18 7 6 12 6 C 17 6 17 18 21 18"/>
+              </svg>
+            )}
+            {icon === 'chat' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                <line x1="9" y1="11" x2="9.01" y2="11"/>
+                <line x1="13" y1="11" x2="13.01" y2="11"/>
+                <line x1="17" y1="11" x2="17.01" y2="11"/>
+              </svg>
+            )}
+            {icon === 'chip' && (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="12" height="12" rx="1.5"/>
+                <path d="M9 2v2M12 2v2M15 2v2M9 20v2M12 20v2M15 20v2M2 9h2M2 12h2M2 15h2M20 9h2M20 12h2M20 15h2"/>
+              </svg>
+            )}
+          </span>
+          <span class="lbl">{t(`stack.${k}.label`)}</span>
+          <span class="val">{t(`stack.${k}.value`)}</span>
         </div>
       ))}
     </div>
@@ -191,7 +283,7 @@ const steps = [
 </section>
 
 {/* ─── Hardware architecture ──────────────────────────────────────────── */}
-<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
   <SectionHeader
     eyebrow={t('hardware.eyebrow')}
     title={t('hardware.title')}
@@ -216,9 +308,9 @@ const steps = [
     </div>
   </div>
 
-  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+  <div class="mt-12 reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
     {([1, 2, 3, 4, 5, 6] as const).map((n) => (
-      <article class="card card-hover reveal p-6 flex flex-col h-full">
+      <article class="card card-hover feature-card reveal p-6 flex flex-col h-full">
         <h3 class="text-base font-semibold text-white leading-snug">{t(`hardware.card${n}.title`)}</h3>
         <p class="mt-2 text-sm text-ink-300 leading-relaxed">{t(`hardware.card${n}.body`)}</p>
       </article>
@@ -228,15 +320,15 @@ const steps = [
 
 {/* ─── Numbers ─────────────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
     <SectionHeader
       eyebrow={t('results.eyebrow')}
       title={t('results.title')}
       lede={t('results.lede')}
     />
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+    <div class="mt-10 reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
       {([1, 2, 3, 4] as const).map((n) => (
-        <div class="card card-hover reveal p-7 flex flex-col gap-1 h-full">
+        <div class="card card-hover feature-card reveal p-7 flex flex-col gap-1 h-full">
           <div class="text-4xl sm:text-5xl font-extrabold text-grad tracking-tight leading-[1.05] pb-0.5">
             {t(`results.metric${n}.value`)}
           </div>
@@ -248,15 +340,15 @@ const steps = [
 </section>
 
 {/* ─── Commitment ─────────────────────────────────────────────────────── */}
-<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+<section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
   <SectionHeader
     eyebrow={t('team.eyebrow')}
     title={t('team.title')}
     lede={t('team.lede')}
   />
-  <div class="mt-12 grid gap-5 md:grid-cols-2 items-stretch">
+  <div class="mt-12 reveal-stagger grid gap-5 md:grid-cols-2 items-stretch">
     {(['translation', 'codesign', 'privacy', 'accessibility'] as const).map((k, i) => (
-      <article class="card card-hover reveal p-7 flex flex-col h-full">
+      <article class="card card-hover feature-card reveal p-7 flex flex-col h-full">
         <div class="flex items-center gap-2 mb-3">
           <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent/15 text-accent text-xs font-bold ring-1 ring-accent/30">
             {String(i + 1).padStart(2, '0')}
@@ -271,7 +363,7 @@ const steps = [
 
 {/* ─── Impact ─────────────────────────────────────────────────────────── */}
 <section class="relative bg-gradient-to-b from-transparent via-ink-900/40 to-transparent">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
     <SectionHeader
       eyebrow={t('impact.eyebrow')}
       title={t('impact.title')}
